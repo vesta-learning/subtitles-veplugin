@@ -1,57 +1,39 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
-# <img src="icon.png" width="46" alt="" align="absmiddle"> Subtitles
+# <img src="icon.png" alt="" height="42" align="absmiddle"> Subtitles
 
-Subtitles is a first-party subtitle search, inspection, retiming, and extraction plugin for [Vesta](https://github.com/vesta-learning/vesta). It discovers and downloads human-authored subtitles from OpenSubtitles, extracts embedded tracks from local video containers via FFmpeg, inspects and retimes `.srt` subtitles through the native `vesta.cli` bridge, and integrates directly with Vesta Flashcards and Synchronize.
+[![CI](https://github.com/vesta-learning/subtitles-veplugin/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/vesta-learning/subtitles-veplugin/actions/workflows/release.yml) [![Release](https://img.shields.io/github/v/release/vesta-learning/subtitles-veplugin)](https://github.com/vesta-learning/subtitles-veplugin/releases/latest) [![Python](https://img.shields.io/badge/Python-3.9%2B-3776ab)](https://www.python.org/downloads/) [![License](https://img.shields.io/badge/License-GPL--3.0--or--later-blue)](LICENSE)
 
-## Install in Vesta
+[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-%E2%9D%A4-ea4aaa?logo=github&style=flat)](https://github.com/sponsors/pierspad) [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-Donate-yellow?logo=buymeacoffee)](https://buymeacoffee.com/pierspad) [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-ff5e5b?logo=ko-fi)](https://ko-fi.com/pierspad)
 
-In Vesta, open **Plugins** and enter `https://github.com/vesta-learning/subtitles-veplugin`
-as the repository URL. Review the permissions shown by Vesta (`network`, `filesystem:downloads`, `vesta:cli`) and confirm
-installation. Vesta can check for newer stable releases from the Plugins tab.
+Find subtitles on OpenSubtitles or extract a track from a local video. Send the result straight to Flashcards or Synchronize in [Vesta](https://github.com/vesta-learning/vesta).
 
-For local development, clone this repository, open **Plugins → Local Folder**,
-and select the folder containing `vesta-plugin.json`. Use **Update** on the
-plugin card to copy later changes from that folder.
+## Install
 
-## Getting an OpenSubtitles API Key
+Use [Vesta](https://github.com/vesta-learning/vesta/releases/latest) and Python 3.9+. In **Plugins → Repository URL**, paste
 
-1. Create a free account at [OpenSubtitles.com](https://www.opensubtitles.com).
-2. Request a Consumer API key at [opensubtitles.com/en/consumers](https://www.opensubtitles.com/en/consumers).
-3. Enter your Consumer API Key in the plugin Settings view.
+```text
+https://github.com/vesta-learning/subtitles-veplugin
+```
 
-## Downloads and Vesta workflows
+Choose **Install Plugin**, review the request for network access, downloads and the Vesta CLI and enable the plugin.
 
-Use **Downloads**, to the left of **Settings**, to view up to 200 recent downloads, including files from previous sessions. Selecting another search result does not change the saved file or its language. Each saved file has actions to copy its path, open it, or open its containing folder.
+## First run
 
-In **Settings**, turn off **Open Downloads after saving a subtitle** to keep the
-search results and continue downloading. The preference is saved between sessions;
-by default each successful download opens Downloads.
+Open **Subtitles** and choose a source.
 
-Each history entry has a **Remove** action. Confirm to remove the entry only, or
-select **Also delete the SRT file from disk** to delete that subtitle too.
-The file option starts unchecked; associated videos are always kept. Dry-run mode
-keeps both the history and files.
+- **Local video** — Open **Settings → Local Video File**, select a video and extract a subtitle track with FFmpeg. No API key is required.
+- **OpenSubtitles** — [Request a Consumer API key](https://www.opensubtitles.com/en/consumers), enter it in **Settings**, then search for a title and download a result.
 
-Choose a **Matching video (optional)** from the same film or episode. Flashcards uses it for audio, images and clips; Synchronize uses it to preview and adjust timing. Leave it empty for subtitle-only work. The field includes a tooltip explaining both uses.
+In **Downloads**, choose **Use in Flashcards** or **Use in Synchronize**. See the [user guide](GUIDE.md) for download history, file removal and retiming.
 
-- **Use in Flashcards** opens the selected download and optional video. The subtitle language comes from the downloaded result's OpenSubtitles metadata, independently of later searches or ambiguous filename markers such as `HI` (hearing impaired).
-- **Use in Synchronize** opens the same files in Vesta's timing workspace. Vesta asks before replacing an existing session and waits while synchronization is busy. This requires a Vesta build supporting `vesta.openInSynchronize`.
+## Contributing
 
-The Flashcards and Synchronize actions use their workspace colors (amber and cyan)
-in Vesta builds supporting the corresponding button variants. Older hosts display
-the actions with their default styling.
+[Report a bug](https://github.com/vesta-learning/subtitles-veplugin/issues/new) or send a pull request. See [CONTRIBUTING.md](CONTRIBUTING.md) for local setup and tests.
 
-## Advanced subtitle tools (`vesta.cli`)
+## LLM Disclosure
 
-In **Expert Mode**, the Downloads page also exposes the **Subtitle Revision & Retiming (Vesta CLI)** panel:
-- **Inspect Cues (`vesta-cli extract`)**: Calls `vesta.cli` (`extract --input <file> --json`) to inspect cue count, timing span, and preview the first cues in a declarative `table` widget.
-- **Apply Time Shift (`vesta-cli sync`)**: Shifts all subtitle timestamps by any positive or negative millisecond offset via `vesta.cli` (`sync --input <file> --output <shifted.srt> --offset-ms <ms>`) before handing the file off to Flashcards via `vesta.openInFlashcards`.
+OpenAI Codex assisted with development, tests, documentation and the plugin icon. Online subtitle results come from OpenSubtitles.
 
-## Normal vs. Expert Mode
+## License
 
-- **Normal Mode**: Single-mode subtitle search by Title, TMDB ID, or IMDb ID (with dedicated TV Series season/episode filters and `S01E01` auto-detection), preferred language selection, and downloads to a local folder.
-- **Expert Mode**: Toggle Expert Mode in Vesta's sidebar to access local video container extraction (FFmpeg/ffprobe), custom executable paths, optional user login for higher download quotas, and dry-run execution.
-
-## Disclaimer
-
-OpenSubtitles does not endorse or maintain this plugin. Users are responsible for obtaining their own API keys, managing download quotas, and complying with all applicable copyright laws and provider terms.
+Licensed under the [GNU General Public License v3 or later](LICENSE).
