@@ -1,11 +1,11 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 # Subtitles
 
-Subtitles is a first-party subtitle search, inspection, retiming, and extraction plugin for [Vesta](https://github.com/pierspad/vesta). It discovers and downloads human-authored subtitles from OpenSubtitles, extracts embedded tracks from local video containers via FFmpeg, inspects and retimes `.srt` subtitles through the native `vesta.cli` bridge, and integrates directly with Vesta Flashcards and Synchronize.
+Subtitles is a first-party subtitle search, inspection, retiming, and extraction plugin for [Vesta](https://github.com/vesta-learning/vesta). It discovers and downloads human-authored subtitles from OpenSubtitles, extracts embedded tracks from local video containers via FFmpeg, inspects and retimes `.srt` subtitles through the native `vesta.cli` bridge, and integrates directly with Vesta Flashcards and Synchronize.
 
 ## Install in Vesta
 
-In Vesta, open **Plugins** and enter `https://github.com/pierspad/subtitles-veplugin`
+In Vesta, open **Plugins** and enter `https://github.com/vesta-learning/subtitles-veplugin`
 as the repository URL. Review the permissions shown by Vesta (`network`, `filesystem:downloads`, `vesta:cli`) and confirm
 installation. Vesta can check for newer stable releases from the Plugins tab.
 
