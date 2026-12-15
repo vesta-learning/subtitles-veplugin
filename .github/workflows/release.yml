@@ -52,4 +52,4 @@ jobs:
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
           gh release create "$RELEASE_TAG" "subtitles-veplugin-${RELEASE_TAG}.zip" \
-            --verify-tag --title "Subtitles ${RELEASE_TAG}" --notes-file RELEASE_NOTES.md
+            --verify-tag --title "${RELEASE_TAG}" --notes-file RELEASE_NOTES.md
