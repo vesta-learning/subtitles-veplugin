@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
-# Subtitles
+# <img src="icon.png" width="46" alt="" align="absmiddle"> Subtitles
 
 Subtitles is a first-party subtitle search, inspection, retiming, and extraction plugin for [Vesta](https://github.com/vesta-learning/vesta). It discovers and downloads human-authored subtitles from OpenSubtitles, extracts embedded tracks from local video containers via FFmpeg, inspects and retimes `.srt` subtitles through the native `vesta.cli` bridge, and integrates directly with Vesta Flashcards and Synchronize.
 
